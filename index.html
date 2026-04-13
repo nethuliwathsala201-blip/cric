@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstraStream Cricket – Free Live Cricket Streaming</title>
+  <meta name="description" content="Watch free cricket live streaming on AstraStream. IPL 2026, T20 World Cup, ODI matches – live scores and HD streams, no login required." />
+  <meta name="keywords" content="Free Cricket Live Streaming, Watch IPL 2026 Online, T20 Cricket Live Score, AstraStream Sports, Cricket Stream HD, Live Cricket Match Today" />
+  <meta property="og:title" content="AstraStream Cricket – Free Live Cricket Streaming" />
+  <meta property="og:description" content="Stream live cricket matches in HD. IPL 2026, T20, ODI and Test matches live." />
+  <meta property="og:type" content="website" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Dynamic JSON-LD SportsEvent Schema (filled by app.js) -->
+  <script id="schema-org" type="application/ld+json">{}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       API KEY MODAL
+  ============================================================ -->
+  <div id="api-modal">
+    <div class="modal-box">
+      <div class="modal-icon">🏏</div>
+      <h2>Enter Your CricAPI Key</h2>
+      <p>AstraStream uses <strong>CricAPI</strong> to fetch live match data. Enter your free API key to get started.</p>
+      <input
+        type="text"
+        id="api-key-input"
+        class="modal-input"
+        placeholder="e.g. 0754266c-a45c-4bc5-8318-xxxxxxxxxxxx"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button class="modal-btn" id="launch-btn">🚀 Launch AstraStream</button>
+      <p class="modal-demo">
+        No key? <a href="https://cricapi.com" target="_blank" rel="noopener">Get a free key at CricAPI.com</a>
+        · or <a id="demo-link">use demo mode</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FLOATING SOCIAL NOTIFICATION (appears after 45s)
+  ============================================================ -->
+  <div id="social-notif">
+    <div class="notif-wrap">
+      <div class="notif-inner" id="notif-inner">
+        <div class="notif-avatar">
+          👩
+          <div class="notif-online"></div>
+        </div>
+        <div class="notif-text">
+          <div class="notif-name">Ishara 🏏</div>
+          <div class="notif-msg">Hey, are you watching the IPL match live?</div>
+        </div>
+        <div class="notif-badge">1</div>
+      </div>
+      <div class="notif-close" id="notif-close">✕</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header>
+    <div class="wrapper header-inner">
+      <a href="#" class="logo" id="logo-link">
+        <div class="logo-icon">📡</div>
+        <div class="logo-text">Astra<span>Stream</span></div>
+      </a>
+      <div class="header-right">
+        <div class="live-counter">
+          <span class="dot"></span>
+          <span id="live-count">0 LIVE</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN
+  ============================================================ -->
+  <main>
+    <!-- TICKER -->
+    <div class="ticker-wrap" id="ticker-wrap" style="display:none;">
+      <div class="ticker-inner" id="ticker-inner"></div>
+    </div>
+
+    <div class="wrapper">
+
+      <!-- HERO -->
+      <section class="hero">
+        <h1>Watch <span class="accent">Cricket Live</span><br>Free &amp; HD Quality</h1>
+        <p>IPL 2026, T20 World Cup, ODI Series &amp; Test Matches — all in one place, no login required.</p>
+      </section>
+
+      <!-- MATCH LIST VIEW -->
+      <section id="match-list-view">
+        <div class="section-head">
+          <h2>Current Matches <span class="tag">LIVE</span></h2>
+          <button class="refresh-btn" id="refresh-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            Refresh
+          </button>
+        </div>
+
+        <div class="match-grid" id="match-grid">
+          <!-- Skeleton placeholders -->
+          <div class="skeleton-card"><div class="skel skel-sm"></div><div class="skel skel-lg"></div><div class="skel skel-md"></div><div class="skel skel-xs"></div></div>
+          <div class="skeleton-card"><div class="skel skel-sm"></div><div class="skel skel-lg"></div><div class="skel skel-md"></div><div class="skel skel-xs"></div></div>
+          <div class="skeleton-card"><div class="skel skel-sm"></div><div class="skel skel-lg"></div><div class="skel skel-md"></div><div class="skel skel-xs"></div></div>
+          <div class="skeleton-card"><div class="skel skel-sm"></div><div class="skel skel-lg"></div><div class="skel skel-md"></div><div class="skel skel-xs"></div></div>
+        </div>
+
+        <!-- SEO SECTION -->
+        <section class="seo-section">
+          <h2>Free Cricket Live Streaming — AstraStream Sports</h2>
+          <p>
+            AstraStream Cricket brings you the best free cricket live streaming experience. Watch IPL 2026 online,
+            follow T20 cricket live scores, and never miss a single delivery. From the Indian Premier League to
+            international Test series, we cover it all — no subscription, no login, pure cricket.
+          </p>
+          <div class="seo-tags">
+            <span class="seo-tag">Free Cricket Live Streaming</span>
+            <span class="seo-tag">Watch IPL 2026 Online</span>
+            <span class="seo-tag">T20 Cricket Live Score</span>
+            <span class="seo-tag">AstraStream Sports</span>
+            <span class="seo-tag">Cricket Live Today</span>
+            <span class="seo-tag">IPL Live Stream HD</span>
+            <span class="seo-tag">Watch Cricket Online Free</span>
+            <span class="seo-tag">T20 World Cup Live</span>
+          </div>
+        </section>
+      </section>
+
+      <!-- MATCH CENTER VIEW -->
+      <section id="match-center">
+        <button class="back-btn" id="back-btn">← Back to Matches</button>
+
+        <div class="match-center-header" id="mc-header">
+          <div class="mc-series" id="mc-series">Series</div>
+          <div class="mc-title" id="mc-title">Match Title</div>
+          <div class="mc-status" id="mc-status">Status</div>
+        </div>
+
+        <!-- AD BANNER TOP -->
+        <div class="ad-banner">
+          <!-- ✏️ Paste your Adsterra 728×90 banner code here -->
+          [ Advertisement — 728×90 Banner ]
+        </div>
+
+        <div class="servers-section">
+          <h3>🎬 Choose Your Stream Server</h3>
+          <div class="server-grid" id="server-grid"></div>
+        </div>
+
+        <!-- AD BANNER BOTTOM -->
+        <div class="ad-banner">
+          <!-- ✏️ Paste your Adsterra 728×90 banner code here -->
+          [ Advertisement — 728×90 Banner ]
+        </div>
+      </section>
+
+    </div><!-- /wrapper -->
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="wrapper footer-inner">
+      <div class="footer-logo">Astra<span>Stream</span> Cricket</div>
+      <nav class="footer-links">
+        <a href="#">Home</a>
+        <a href="#">Schedule</a>
+        <a href="#">Teams</a>
+        <a href="#">About</a>
+        <a href="#">DMCA</a>
+        <a href="#">Privacy Policy</a>
+      </nav>
+      <p class="footer-copy">© 2026 AstraStream Cricket. All rights reserved.</p>
+      <p class="footer-disclaimer">
+        AstraStream does not host any streams. All content is aggregated from publicly available sources.
+        This site is intended for informational and entertainment purposes only.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
